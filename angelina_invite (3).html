@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приглашение для Ангелины 🐱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --pink-pale: #fff0f6;
+    --pink-light: #fce4ec;
+    --pink-mid: #f8bbd0;
+    --pink-main: #e91e8c;
+    --pink-dark: #c2185b;
+    --pink-deep: #880e4f;
+    --rose: #f06292;
+    --white: #ffffff;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--pink-pale);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--pink-deep);
+  }
+  .bg-cats { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .bg-cat {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.07;
+    animation: floatCat linear infinite;
+    user-select: none;
+  }
+  @keyframes floatCat {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.07; }
+    90%  { opacity: 0.07; }
+    100% { transform: translateY(-10vh) rotate(20deg); opacity: 0; }
+  }
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+  .hero {
+    background: linear-gradient(160deg, #fff5f8 0%, #fce4ec 60%, #ffd6e7 100%);
+    border: 2px solid var(--pink-mid);
+    border-radius: 32px;
+    padding: 2.4rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(233,30,140,0.10);
+  }
+  .hero::before, .hero::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(240,98,146,0.15) 0%, transparent 70%);
+  }
+  .hero::before { width: 220px; height: 220px; top: -70px; right: -50px; }
+  .hero::after  { width: 160px; height: 160px; bottom: -50px; left: -40px; }
+  .hero-cats { font-size: 2.2rem; letter-spacing: 6px; margin-bottom: 0.7rem; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(2rem, 8vw, 2.8rem);
+    color: var(--pink-dark);
+    line-height: 1.15;
+    margin-bottom: 0.3rem;
+  }
+  .hero-sub {
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--pink-main);
+    font-weight: 700;
+    margin-bottom: 1.4rem;
+  }
+  .divider { display: flex; align-items: center; gap: 0.7rem; margin: 0 auto 1.4rem; max-width: 320px; }
+  .divider span { flex: 1; height: 1.5px; background: var(--pink-mid); border-radius: 2px; }
+  .hero-text { font-size: 1.05rem; line-height: 1.75; color: var(--pink-deep); font-weight: 400; }
+  .card {
+    background: var(--white);
+    border: 1.5px solid var(--pink-mid);
+    border-radius: 24px;
+    padding: 1.6rem;
+    box-shadow: 0 4px 20px rgba(233,30,140,0.07);
+  }
+  .card-title {
+    font-size: 0.72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--pink-main);
+    font-weight: 800;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .options { display: flex; flex-direction: column; gap: 0.65rem; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1.1rem;
+    border: 1.5px solid var(--pink-mid);
+    border-radius: 50px;
+    cursor: pointer;
+    background: var(--pink-pale);
+    transition: all 0.22s ease;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.98rem;
+    color: var(--pink-deep);
+    font-weight: 600;
+    width: 100%;
+    text-align: left;
+  }
+  .opt:hover { background: #fce4ec; border-color: var(--rose); transform: translateX(4px); box-shadow: 0 4px 14px rgba(233,30,140,0.15); }
+  .opt.selected {
+    background: linear-gradient(90deg, var(--rose), var(--pink-main));
+    border-color: var(--pink-dark);
+    color: white;
+    transform: translateX(6px);
+    box-shadow: 0 6px 20px rgba(233,30,140,0.3);
+  }
+  .opt.disabled { pointer-events: none; opacity: 0.6; }
+  .opt-cat { font-size: 1.4rem; flex-shrink: 0; }
+  .opt-label { flex: 1; }
+  .opt-label strong { display: block; font-size: 1rem; }
+  .opt-label small { font-size: 0.8rem; opacity: 0.75; font-weight: 400; }
+  .opt-badge {
+    font-size: 0.7rem;
+    background: rgba(233,30,140,0.08);
+    border: 1px solid var(--pink-mid);
+    border-radius: 50px;
+    padding: 2px 8px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    color: var(--pink-dark);
+  }
+  .opt.selected .opt-badge { background: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.4); color: white; }
+
+  .plan-items { display: flex; flex-direction: column; gap: 0.7rem; }
+  .plan-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 0.75rem 0.9rem;
+    background: var(--pink-pale);
+    border-radius: 16px;
+    border: 1px solid #fce4ec;
+  }
+  .plan-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 1px; }
+  .plan-text strong { display: block; font-size: 0.95rem; color: var(--pink-dark); margin-bottom: 1px; }
+  .plan-text span { font-size: 0.83rem; color: var(--pink-main); font-weight: 400; }
+
+  .response {
+    display: none;
+    background: linear-gradient(135deg, #fce4ec, #fff0f6);
+    border: 2px solid var(--pink-mid);
+    border-radius: 24px;
+    padding: 1.8rem 1.5rem;
+    text-align: center;
+    animation: popIn 0.4s cubic-bezier(.34,1.56,.64,1);
+  }
+  .response.show { display: block; }
+  @keyframes popIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+  }
+  .response-big { font-size: 3rem; margin-bottom: 0.6rem; }
+  .response-text { font-size: 1.1rem; font-weight: 700; color: var(--pink-dark); line-height: 1.5; }
+  .response-sub  { font-size: 0.88rem; color: var(--pink-main); margin-top: 0.4rem; }
+
+  /* sending state */
+  .sending-indicator {
+    display: none;
+    font-size: 0.85rem;
+    color: var(--rose);
+    text-align: center;
+    margin-top: 0.5rem;
+    animation: pulse 1s ease-in-out infinite;
+  }
+  .sending-indicator.show { display: block; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .footer { text-align: center; padding: 1rem 0; }
+  .footer p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: var(--pink-dark); margin-bottom: 0.4rem; }
+  .footer small { font-size: 0.78rem; color: var(--rose); letter-spacing: 1px; }
+
+  .confetti-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 999; overflow: hidden; }
+  .petal { position: absolute; top: -40px; font-size: 1.4rem; animation: fall 1.2s ease-in forwards; opacity: 0; }
+  @keyframes fall {
+    0%   { opacity: 1; transform: translateY(0) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(100vh) rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .bg-cat, .petal { animation: none; } }
+</style>
+</head>
+<body>
+
+<div class="bg-cats" id="bgCats"></div>
+<div class="confetti-wrap" id="confetti"></div>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-cats">🐱 🌸 🐈 🌸 🐱</div>
+    <h1>Приглашение</h1>
+    <div class="hero-sub">специально для Ангелины</div>
+    <div class="divider"><span></span><span>🐾</span><span></span></div>
+    <p class="hero-text">
+      Привет, Ангелина!<br>
+      Хочу провести с тобой вечер —<br>
+      погулять по городу, а потом, возможно,<br>
+      продолжить у меня 🏠
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🕕 &nbsp;Выбери, когда встретимся</div>
+    <div class="options">
+      <button class="opt" onclick="pick(this, 'Сегодня после 18:00')">
+        <span class="opt-cat">😺</span>
+        <div class="opt-label">
+          <strong>Сегодня</strong>
+          <small>после 18:00</small>
+        </div>
+        <span class="opt-badge">⭐ Лучший вариант</span>
+      </button>
+      <button class="opt" onclick="pick(this, 'Завтра после 18:00')">
+        <span class="opt-cat">🐈</span>
+        <div class="opt-label">
+          <strong>Завтра</strong>
+          <small>после 18:00</small>
+        </div>
+        <span class="opt-badge">Тоже хорошо</span>
+      </button>
+      <button class="opt" onclick="pick(this, 'Послезавтра после 18:00')">
+        <span class="opt-cat">🐾</span>
+        <div class="opt-label">
+          <strong>Послезавтра</strong>
+          <small>после 18:00</small>
+        </div>
+        <span class="opt-badge">Окей</span>
+      </button>
+    </div>
+    <div class="sending-indicator" id="sendingIndicator">🐱 Отправляю ответ…</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📍 &nbsp;Наш план на вечер</div>
+    <div class="plan-items">
+      <div class="plan-item">
+        <div class="plan-icon">🌆</div>
+        <div class="plan-text">
+          <strong>Встречаемся после 18:00</strong>
+          <span>Где-нибудь в городе — выберем вместе!</span>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-icon">🚶‍♀️</div>
+        <div class="plan-text">
+          <strong>Гуляем, болтаем</strong>
+          <span>Хорошая компания + хорошая погода = счастье</span>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-icon">🏠</div>
+        <div class="plan-text">
+          <strong>А потом, возможно, ко мне…</strong>
+          <span>Посмотрим как пойдёт 😊</span>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-icon">🐱</div>
+        <div class="plan-text">
+          <strong>Котик одобряет</strong>
+          <span>Уже готовится принять гостью</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="response" id="resp">
+    <div class="response-big" id="respEmoji">🐱</div>
+    <div class="response-text" id="respText"></div>
+    <div class="response-sub" id="respSub"></div>
+  </div>
+
+  <div class="footer">
+    <p>С нетерпением жду ответа ✨</p>
+    <small>🐾 🐾 🐾</small>
+  </div>
+
+</div>
+
+<script>
+  const TG_TOKEN = '8782574538:AAG2PxMofQFSbin8d8foLdMPsTGxQRRW2CA';
+  const TG_CHAT  = '230685986';
+
+  // bg cats
+  const bgEl = document.getElementById('bgCats');
+  const catEmojis = ['🐱','🐈','🐾','😺','😸','🐈‍⬛','🌸','💕'];
+  for (let i = 0; i < 18; i++) {
+    const c = document.createElement('div');
+    c.className = 'bg-cat';
+    c.textContent = catEmojis[i % catEmojis.length];
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.animationDuration = (12 + Math.random() * 16) + 's';
+    c.style.animationDelay = (Math.random() * 14) + 's';
+    c.style.fontSize = (1.2 + Math.random() * 2) + 'rem';
+    bgEl.appendChild(c);
+  }
+
+  function spawnConfetti() {
+    const wrap = document.getElementById('confetti');
+    wrap.innerHTML = '';
+    const items = ['🌸','🐱','🐾','💕','✨','🌷','😺','🐈'];
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = items[Math.floor(Math.random() * items.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDelay = (Math.random() * 0.8) + 's';
+      p.style.animationDuration = (0.9 + Math.random() * 0.6) + 's';
+      p.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+      wrap.appendChild(p);
+    }
+    setTimeout(() => wrap.innerHTML = '', 2500);
+  }
+
+  async function sendToTelegram(day) {
+    const text = `🐱 Ангелина выбрала: *${day}*\n\nОна нажала кнопку на приглашении 🌸`;
+    try {
+      await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: TG_CHAT,
+          text: text,
+          parse_mode: 'Markdown'
+        })
+      });
+    } catch(e) {
+      console.error('Telegram error:', e);
+    }
+  }
+
+  let picked = false;
+
+  async function pick(btn, day) {
+    if (picked) return;
+    picked = true;
+
+    // блокируем все кнопки
+    document.querySelectorAll('.opt').forEach(b => b.classList.add('disabled'));
+    btn.classList.remove('disabled');
+    btn.classList.add('selected');
+
+    // показываем "отправляю"
+    const indicator = document.getElementById('sendingIndicator');
+    indicator.classList.add('show');
+
+    // отправляем в TG
+    await sendToTelegram(day);
+    indicator.classList.remove('show');
+
+    // показываем ответ
+    const emojis = ['😻','🐈','😺','🐱','🐾'];
+    document.getElementById('respEmoji').textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    document.getElementById('respText').textContent = `Отлично! ${day} — договорились! 🎉`;
+    document.getElementById('respSub').textContent = 'Ответ уже у него — жди сообщения 🌸';
+
+    const resp = document.getElementById('resp');
+    resp.classList.add('show');
+    resp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    spawnConfetti();
+  }
+</script>
+</body>
+</html>
